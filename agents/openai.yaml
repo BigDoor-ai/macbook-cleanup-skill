@@ -1,9 +1,4 @@
 interface:
-  display_name: "MacBook Cleanup"
-  short_description: "Audit and safely reclaim macOS developer storage"
-  icon_small: "./assets/icon.svg"
-  icon_large: "./assets/icon.svg"
-  brand_color: "#111827"
-  default_prompt: "Audit this Mac's developer storage, explain the findings, and create a safe cleanup plan. Do not execute deletion until I explicitly approve the saved plan token."
-policy:
-  allow_implicit_invocation: false
+  display_name: "Developer Workstation Cleanup"
+  short_description: "Audit and safely clean developer storage on macOS or Windows"
+  default_prompt: "Detect the operating system, run doctor and an audit-only scan, present findings, and make no changes until I explicitly approve exact categories and the plan token."

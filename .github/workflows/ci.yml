@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  portable-and-macos:
     strategy:
       fail-fast: false
       matrix:
@@ -21,8 +21,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Run checks
+      - name: Run portable and macOS-compatible checks
         run: scripts/dev-check.sh
+
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.13"]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run Windows checks
+        shell: pwsh
+        run: .\scripts\dev-check.ps1
 
   package:
     runs-on: ubuntu-latest

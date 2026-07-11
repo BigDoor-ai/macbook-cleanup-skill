@@ -1,51 +1,24 @@
-# Testing Strategy
+# Testing
 
-## Portable unit tests
-
-Tests use temporary home directories and a platform override. They cover:
-
-- protected path enforcement
-- symlink rejection
-- category and profile behavior
-- bounded size scanning
-- project artifact age gates
-- plan digest and token validation
-- plan tamper rejection and 24-hour expiry
-- command allowlisting
-- quarantine and permanent execution
-- active-process skipping
-- restore conflict behavior
-- purge confirmation
-- report generation
-- skill frontmatter validation
-- CLI parsing and smoke behavior
-
-## macOS smoke tests
-
-CI on `macos-latest` runs:
-
-- `doctor`
-- read-only category listing
-- skill validation
-- temporary-directory cleanup transaction tests
-
-CI does not target the runner's real developer caches.
-
-## Local validation
+The repository contains macOS engine tests, Windows engine tests, and router tests.
 
 ```bash
-scripts/dev-check.sh
+PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-## Manual release checklist
+Current mandatory checks include:
 
-1. Review every catalog path and command.
-2. Run the complete test suite on a clean temporary home fixture.
-3. Run `doctor` and `scan` on at least one Intel Mac and one Apple Silicon Mac when available.
-4. Create and apply a small quarantine-only plan.
-5. Restore the transaction.
-6. Apply and separately purge a test transaction.
-7. Confirm no protected path can be planned.
-8. Validate `SKILL.md` with this repository's validator and the reference Agent Skills validator when available.
-9. Review README commands from a fresh clone.
-10. Tag the release only after results are recorded.
+- OS routing and unsupported-platform refusal
+- test-only override gating
+- category schema and profile behavior
+- protected path and path-boundary enforcement
+- symlink/reparse-oriented safety behavior through fixtures
+- project artifact eligibility
+- plan digest, expiry, and tamper rejection
+- active-process blocking
+- quarantine, restore, purge, and permanent fixture workflows
+- report deduplication
+- skill validation
+- legacy and universal CLI smoke tests
+
+CI must never scan or clean runner caches. Platform execution tests use temporary user-home/profile fixtures and explicit test-only overrides.

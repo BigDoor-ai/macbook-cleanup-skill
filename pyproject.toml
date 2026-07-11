@@ -3,21 +3,21 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "macbook-cleanup-skill"
-version = "1.0.0"
-description = "Safety-first macOS developer storage audit and cleanup skill"
+name = "developer-workstation-cleanup-skill"
+version = "2.0.0"
+description = "Safety-first macOS and Windows developer storage audit and cleanup skill"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
 authors = [
   { name = "BigDoor AI Labs Pte. Ltd." }
 ]
-keywords = ["macos", "cleanup", "developer-tools", "agent-skills", "codex", "claude"]
+keywords = ["macos", "windows", "cleanup", "developer-tools", "agent-skills", "codex", "claude"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Environment :: Console",
-  "License :: OSI Approved :: MIT License",
   "Operating System :: MacOS :: MacOS X",
+  "Operating System :: Microsoft :: Windows",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
@@ -28,7 +28,9 @@ classifiers = [
 dependencies = []
 
 [project.scripts]
+workstation-cleanup = "workstation_cleanup.cli:main"
 macbook-cleanup = "macbook_cleanup.cli:main"
+windows-cleanup = "windows_cleanup.cli:main"
 
 [project.urls]
 Repository = "https://github.com/BigDoor-ai/macbook-cleanup-skill"

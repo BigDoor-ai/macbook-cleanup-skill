@@ -1,23 +1,23 @@
 # Changelog
 
-All notable changes will be documented here.
-
-## [1.0.0] - 2026-07-11
+## [2.0.0] - 2026-07-11
 
 ### Added
 
-- Open Agent Skills-compatible `SKILL.md`
-- macOS doctor and read-only storage audit
-- developer cache catalog and profiles
-- project artifact scanner
-- tamper-evident cleanup plans
-- confirmation tokens
-- active-process checks
-- quarantine-first cleanup
-- exact irreversible-command allowlist
-- transaction manifests
-- restore and separately confirmed purge
-- JSON and Markdown reporting
-- Codex and Claude Code installers
-- Agent Skills validation
-- portable unit tests and GitHub Actions workflow
+- automatic macOS and Windows detection
+- universal `workstation-cleanup` CLI
+- isolated Windows cleanup engine
+- PowerShell and Command Prompt launchers
+- Windows installation and CI support
+- router and unsupported-platform tests
+- unified audit-only installation prompt
+- macOS and Windows platform references
+
+### Preserved
+
+- original `macbook-cleanup` command and macOS behavior
+- saved plans, confirmation tokens, quarantine, restore, purge, and permanent modes
+
+## [1.0.0] - 2026-07-11
+
+- initial safety-first macOS developer storage cleanup skill

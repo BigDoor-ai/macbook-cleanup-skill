@@ -2,8 +2,8 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-version="$(PYTHONPATH="$repo_root/src" python3 -c 'from macbook_cleanup import __version__; print(__version__)')"
-output="${1:-$repo_root/dist/macbook-cleanup-skill-v${version}.zip}"
+version="$(PYTHONPATH="$repo_root/src" python3 -c 'from workstation_cleanup import __version__; print(__version__)')"
+output="${1:-$repo_root/dist/developer-workstation-cleanup-skill-v${version}.zip}"
 
 "$repo_root/scripts/dev-check.sh"
 mkdir -p "$(dirname "$output")"

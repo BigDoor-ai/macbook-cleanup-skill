@@ -1,56 +1,30 @@
 # Architecture
 
-## Components
+## Routing layer
 
-- `catalog.py`: immutable cleanup category definitions and profiles
-- `scanner.py`: bounded, symlink-safe size estimation
-- `project_scan.py`: project artifact discovery with age and ambiguity gates
-- `planner.py`: plan creation, digesting, token generation, and validation
-- `safety.py`: path boundaries, protected paths, fingerprints, and tokens
-- `processes.py`: active-process detection
-- `executor.py`: quarantine, exact allowlisted commands, transactions, restore, purge
-- `doctor.py`: platform, tool, disk, memory-pressure, and snapshot diagnostics
-- `reporting.py`: JSON and Markdown reports
-- `validate.py`: lightweight Agent Skills structure validation
-- `cli.py`: command-line interface
+`workstation_cleanup` is deliberately small. It detects `platform.system()`, maps Darwin to `macbook_cleanup`, maps Windows to `windows_cleanup`, and rejects every other system before importing a cleanup engine.
 
-## Data flow
+The environment override used by tests requires both `WORKSTATION_CLEANUP_TEST_PLATFORM` and `WORKSTATION_CLEANUP_ALLOW_TEST_OVERRIDE=1`; it is not a user-facing platform-forcing feature.
 
-```text
-Doctor -> Scan -> Findings -> Plan -> Approval token -> Apply
-                                             |          |
-                                             |          +-> Transaction manifest
-                                             |                      |
-                                             +----------------------+
-                                                                    |
-                                                             Restore or purge
-```
+## Isolated platform engines
 
-## Plan integrity
+The macOS and Windows packages retain independent implementations for:
 
-A plan stores:
+- privilege detection
+- protected paths
+- symlink, junction, and reparse-point behavior
+- process detection
+- category catalogs
+- official cleanup commands
+- transaction storage
+- restore semantics
 
-- host and home identity
-- category and target
-- source fingerprint
-- estimated size
-- consequence and reversibility
-- exact command, when applicable
-- canonical JSON SHA-256 digest
-- confirmation token derived from plan ID and digest
+This duplication is intentional at the destructive boundary. Platform-specific filesystem assumptions should remain obvious and reviewable rather than hidden behind an abstraction that lies politely.
 
-Editing any protected plan field invalidates the digest and token.
+## Shared contract
 
-## Transaction storage
+Both engines expose the same CLI lifecycle: doctor, scan, plan, apply, transactions, restore, purge, categories, and validate-skill. Reports and plan concepts are structurally compatible, while a plan is executed only by the engine that created it.
 
-```text
-~/.macbook-cleanup/
-├── quarantine/<transaction-id>/...
-└── transactions/<transaction-id>.json
-```
+## Backward compatibility
 
-Restore reports are written beside transaction manifests.
-
-## Why standard-library Python
-
-Cleanup should not require installing a dependency graph before it can remove dependency caches. The runtime uses Python's standard library only.
+`bin/macbook-cleanup` remains a forced macOS entrypoint. `bin/windows-cleanup*` remains a forced Windows entrypoint. `workstation-cleanup` is the preferred universal entrypoint.

@@ -187,6 +187,40 @@ Automatically eligible names include inactive `node_modules`, `.next`, `.nuxt`, 
 
 Ambiguous artifacts such as `dist`, `build`, `target`, `.venv`, `venv`, `.tox`, and project `.gradle` directories remain review-only.
 
+## Copy-paste prompt: install and run an audit only
+
+Paste this into Codex, Claude Code, or another coding agent. It instructs the agent to install the skill and perform a read-only audit without making any changes to the Mac.
+
+```text
+Install the MacBook Cleanup Skill from:
+https://github.com/BigDoor-ai/macbook-cleanup-skill
+
+Use the installation method documented in the repository for the coding agent you are currently running in. Review the repository's README.md, SKILL.md, and safety instructions before running anything.
+
+After installation, use the skill in AUDIT-ONLY mode.
+
+Required workflow:
+1. Confirm the machine is running macOS.
+2. Confirm you are not running as root and do not use sudo.
+3. Run the skill's doctor command.
+4. Run a read-only scan using the audit profile.
+5. Identify the largest developer-related storage categories.
+6. Present a table containing the category, path or tool, estimated size, safety tier, rebuildability, consequence of removal, and whether the category could be eligible for cleanup.
+7. Clearly separate protected, report-only, ambiguous, personal, credential-related, database, Docker-volume, virtual-machine, AI-model, Xcode-archive, emulator-user-data, and source-code locations.
+8. Recommend possible next actions ordered from lowest risk to highest risk.
+
+Strict restrictions:
+- Do not create a cleanup plan.
+- Do not request or generate a cleanup confirmation token.
+- Do not execute apply, restore, purge, or permanent-cleanup commands.
+- Do not delete, move, quarantine, modify, compress, archive, uninstall, or purge anything.
+- Do not change package-manager, simulator, Docker, Xcode, Android, Python, Node.js, Homebrew, or system configuration.
+- Do not modify this repository or any project repository.
+- Stop after presenting the audit findings and recommendations.
+
+Begin by installing the skill, then perform the read-only doctor and audit scan only.
+```
+
 ## Install as an Agent Skill
 
 ### Codex
@@ -222,6 +256,20 @@ scripts/install-skill.sh --target /path/to/agent/skills
 Agents that do not implement skill discovery can still be instructed to read the repository's `SKILL.md` directly.
 
 The installer defaults to a symbolic link, so updates to the local checkout are immediately available to the agent. Use `--copy` for an independent installation.
+
+## Ready-to-use prompt for Codex and Claude Code
+
+After installing the skill, copy and paste the prompt below into Codex, Claude Code, or another coding agent:
+
+```text
+Use the installed `macbook-cleanup-skill` to safely audit and clean storage on this MacBook.
+
+Follow the skill's `SKILL.md` and safety rules exactly. Start by confirming macOS and non-root execution, then run `doctor` and a read-only `audit` scan. Present the largest developer-related storage categories in a table with estimated size, safety tier, rebuildability, removal consequence, and cleanup eligibility. Do not modify anything during the audit. Stop after presenting findings and wait for my explicit approval before creating a plan. Do not execute any plan until I provide the exact confirmation token. Use quarantine by default, and use permanent cleanup only after explicit approval. Never remove personal files, credentials, repositories, databases, Docker volumes, virtual machines, AI models, Xcode archives, emulator user data, or project source code. After any approved execution, report measured bytes, free space before and after, skipped items, failures, and rebuild requirements.
+
+Begin with the read-only doctor and audit scan only.
+```
+
+For the full step-by-step prompt and an audit-only variant, see [`examples/agent-prompt.md`](examples/agent-prompt.md).
 
 ## CLI reference
 

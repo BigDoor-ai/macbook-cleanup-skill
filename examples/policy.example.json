@@ -1,0 +1,15 @@
+{
+  "profile": "full-safe",
+  "project_roots": [
+    "~/Projects",
+    "~/Developer"
+  ],
+  "inactive_days": 60,
+  "project_min_size_mb": 250,
+  "large_plan_confirmation_gb": 10,
+  "never_allow_irreversible": false,
+  "protected_additional_paths": [
+    "~/Projects/production-data",
+    "~/Models/client-private"
+  ]
+}

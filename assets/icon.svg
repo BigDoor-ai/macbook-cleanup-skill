@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="MacBook cleanup shield">
+  <rect width="256" height="256" rx="48" fill="#111827"/>
+  <path d="M128 34 205 63v55c0 52-31 86-77 106-46-20-77-54-77-106V63l77-29Z" fill="#F9FAFB"/>
+  <path d="M83 101h90v53H83z" fill="#111827"/>
+  <path d="M95 88h66v13H95zM106 154h44v14h-44z" fill="#111827"/>
+  <circle cx="109" cy="127" r="8" fill="#F9FAFB"/>
+  <circle cx="147" cy="127" r="8" fill="#F9FAFB"/>
+</svg>

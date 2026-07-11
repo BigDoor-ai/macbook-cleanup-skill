@@ -1,0 +1,30 @@
+name: Cleanup category request
+description: Propose a narrowly scoped developer-storage category
+title: "[Category]: "
+labels: [enhancement]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool or ecosystem
+    validations:
+      required: true
+  - type: textarea
+    id: paths
+    attributes:
+      label: Exact paths or official cleanup command
+    validations:
+      required: true
+  - type: textarea
+    id: consequence
+    attributes:
+      label: Rebuild, re-download, and data-loss consequences
+    validations:
+      required: true
+  - type: dropdown
+    id: reversible
+    attributes:
+      label: Reversible through quarantine?
+      options: ["Yes", "No", "Uncertain"]
+    validations:
+      required: true
